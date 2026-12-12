@@ -5,5 +5,4 @@ __pycache__/
 *.pyc
 media/
 _remote/
-_*.py
 *.log
