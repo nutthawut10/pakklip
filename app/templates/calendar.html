@@ -1,0 +1,45 @@
+{% extends "app.html" %}
+{% block title %}ปฏิทิน · Pakklip{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>ปฏิทินโพสต์</h1><p class="muted">เก็บแคปชันและเวลาไว้ก่อน ระบบจะไม่โพสต์เองจนกว่าจะเชื่อมโทเคนของช่องนั้น</p></div></div>
+<form class="card fields" method="post" action="/app/calendar">
+  <div class="inline">
+    <div>
+      <label>คลิปที่เสร็จแล้ว</label>
+      <select name="video_id" required>
+        {% for video in videos %}
+        <option value="{{ video.id }}">{{ video.title }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div>
+      <label>ช่องทาง</label>
+      <select name="platform">
+        <option value="tiktok">TikTok</option>
+        <option value="facebook_reels">Facebook Reels</option>
+        <option value="youtube_shorts">YouTube Shorts</option>
+        <option value="shopee_video">Shopee Video</option>
+      </select>
+    </div>
+    <div><label>เวลา</label><input type="datetime-local" name="scheduled_at" required /></div>
+  </div>
+  <label>แคปชัน</label>
+  <textarea name="caption" placeholder="ข้อความที่จะติดไปกับคลิป"></textarea>
+  <button class="btn slim" type="submit">ตั้งเวลา</button>
+</form>
+<table>
+  <thead><tr><th>เมื่อไหร่</th><th>ช่อง</th><th>คลิป</th><th>สถานะ</th></tr></thead>
+  <tbody>
+  {% for row in rows %}
+    <tr>
+      <td class="num">{{ row.scheduled_at }}</td>
+      <td>{{ row.platform }}</td>
+      <td>{{ row.title }}</td>
+      <td>{{ row.status }}{% if row.note %}<div class="muted">{{ row.note }}</div>{% endif %}</td>
+    </tr>
+  {% else %}
+    <tr><td colspan="4" class="muted">ยังไม่มีคิวโพสต์</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

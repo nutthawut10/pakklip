@@ -1,0 +1,24 @@
+{% extends "app.html" %}
+{% block title %}คีย์ API · Pakklip{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>คีย์ API</h1><p class="muted">คีย์ถูกเข้ารหัสก่อนลงฐานข้อมูล และไม่ถูกแสดงกลับมาบนหน้านี้</p></div></div>
+<div class="cards">
+  {% for code, label, hint in providers %}
+  <article class="card">
+    <h3>{{ label }} {% if connected.get(code) %}<span class="pill green">เชื่อมแล้ว</span>{% endif %}</h3>
+    <p class="muted">{{ hint }}</p>
+    <form method="post" action="/app/keys" class="fields">
+      <input type="hidden" name="provider" value="{{ code }}" />
+      <input name="api_key" type="password" placeholder="คีย์" autocomplete="off" />
+      {% if code == 'shopee' %}<input name="api_secret" type="password" placeholder="Secret" autocomplete="off" />{% endif %}
+      <div class="inline">
+        <button class="btn slim" type="submit">บันทึก</button>
+        {% if connected.get(code) %}
+        <button class="btn-ghost slim" name="clear" value="1" type="submit">ลบ</button>
+        {% endif %}
+      </div>
+    </form>
+  </article>
+  {% endfor %}
+</div>
+{% endblock %}

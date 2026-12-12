@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pakklip — คลิปปักตะกร้าที่สินค้าตรงปก</title>
+  <meta name="description" content="Pakklip ช่วยค้นสินค้า Shopee ค่าคอมสูง เขียนสคริปต์ เรนเดอร์คลิปแนวตั้งจากภาพสินค้าจริง แล้วตั้งเวลาโพสต์ได้ในที่เดียว" />
+  <link rel="icon" href="/static/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/app.css" />
+</head>
+<body>
+  <nav class="public-nav">
+    <a class="brand" href="/"><img class="mark" src="/static/favicon.svg" alt="" /> Pakklip <small>คลิปปักตะกร้า</small></a>
+    <div class="nav-links">
+      <a class="btn-ghost slim" href="/login">เข้าสู่ระบบ</a>
+      <a class="btn slim" href="/register">เริ่มทำคลิป</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <div>
+      <div class="kicker">Shopee affiliate studio</div>
+      <h1>ทำคลิปจากภาพสินค้าจริง ไม่ให้ของในคลิปคนละใบกับตะกร้า</h1>
+      <p class="lede">วางลิงก์หรือค้นจากคลังสินค้า ระบบเขียนสคริปต์ช่วงหยุดนิ้ว สามวินาทีแรก แล้วเรนเดอร์คลิปแนวตั้งพร้อมซับไตเติลและเสียงพากย์ไทย</p>
+      <div class="hero-actions">
+        <a class="btn" href="/register">เปิดสตูดิโอ</a>
+        <a class="btn-ghost" href="/login">ดูบัญชีทดลอง</a>
+      </div>
+      <div class="stat-row">
+        <div><strong class="num">8 วิ</strong><span>ความยาวคลิปเริ่มต้น</span></div>
+        <div><strong class="num">4</strong><span>ขนาดภาพตามช่องทาง</span></div>
+        <div><strong class="num">~1 บาท</strong><span>ต้นทุนสูตรภาพจริง</span></div>
+      </div>
+    </div>
+    <div class="phone" aria-hidden="true">
+      <div class="phone-screen">
+        <img src="/static/products/product-tumbler.jpg" alt="" />
+        <div class="safe">
+          <div class="hook">ถ้ายังซื้อแก้วใบเดิมอยู่ ดู 3 วินาที</div>
+          <div class="cta">กดตะกร้าซ้ายล่าง</div>
+          <div class="basket">▣</div>
+          <div class="zone"><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <section class="section">
+    <div class="grid-2">
+      <article class="card">
+        <h2>คำนวณก่อนยิงคลิป</h2>
+        <p class="muted">ใส่จำนวนคลิปต่อวัน ระบบคิดต้นทุนสูตรภาพจริงเทียบค่าคอมที่คาดไว้ ตัวเลขนี้เป็นประมาณการ ไม่ใช่ยอดขายจริง</p>
+        <div class="fields">
+          <div class="inline">
+            <div><label for="clips">คลิปต่อวัน</label><input id="clips" type="number" min="1" value="5" /></div>
+            <div><label for="payout">ค่าคอมที่หวังต่อคลิป (บาท)</label><input id="payout" type="number" min="0" value="40" /></div>
+          </div>
+          <p>ต้นทุนเดือนหนึ่งประมาณ <strong class="num" id="cost-out">0</strong> บาท · ค่าคอมถ้าทุกคลิปปิดการขายได้ตามที่ใส่ <strong class="num" id="rev-out">0</strong> บาท</p>
+        </div>
+      </article>
+      <article class="card">
+        <h3>ลำดับงานในสตูดิโอ</h3>
+        <ul class="clean">
+          <li>ค้นสินค้าจาก Shopee Affiliate API หรือคลังตัวอย่าง</li>
+          <li>ให้ระบบเสนอสูตรเรนเดอร์จากถูกไปแพง</li>
+          <li>แก้สคริปต์ เลือกขนาดจอ แล้วเข้าคิว</li>
+          <li>ดูความคืบหน้าแบบสด แล้วตั้งเวลาโพสต์</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+  <section class="section">
+    <h2>แพ็กเกจ</h2>
+    <div class="grid-3">
+      <article class="card"><h3>ทดลองใช้</h3><div class="price">0 <span>บาท</span></div><p>8 คลิปต่อเดือน เครดิตเริ่มต้นให้ลองสูตรภาพจริง</p></article>
+      <article class="card"><h3>Creator</h3><div class="price">80 <span>คลิป / เดือน</span></div><p>สำหรับคนทำช่องคนเดียวที่อยากเข้าคิวหลายสินค้า</p></article>
+      <article class="card"><h3>Agency</h3><div class="price">400 <span>คลิป / เดือน</span></div><p>สำหรับทีมที่ดูแลหลายบัญชี และต้องการแอดมินปรับโควตา</p></article>
+    </div>
+  </section>
+  <section class="section faq">
+    <h2>คำถามที่เจอบ่อย</h2>
+    <details open><summary>ต้องมีคีย์ Shopee ก่อนไหม</summary><p>ยังไม่ต้อง ระบบค้นจากคลังตัวอย่างและเรนเดอร์คลิปได้ทันที พอมี App ID ของ Affiliate ค่อยใส่ในหน้าคีย์ API</p></details>
+    <details><summary>คลิป AI ทั้งคลิปกับสูตรภาพจริงต่างกันยังไง</summary><p>สูตรเริ่มต้นใช้ภาพสินค้าจริง ซูมช้า และใส่เสียงพากย์ เครื่องอื่นเช่น Veo, Luma, Kling เลือกได้เมื่อมีคีย์ และระบบจะบอกราคาต่อคลิปก่อนเรนเดอร์</p></details>
+    <details><summary>โพสต์ขึ้น TikTok ให้เองเลยไหม</summary><p>ตั้งเวลาและเก็บแคปชันได้ ถ้ายังไม่เชื่อมโทเคนของแพลตฟอร์ม ระบบจะไม่สร้างโพสต์ปลอม และจะขึ้นสถานะว่ารอการเชื่อมต่อ</p></details>
+  </section>
+  <footer class="site-footer">Pakklip · ทำโดย ณัฐวุฒิ มีกล้า · <a href="https://nutthawut.dev">nutthawut.dev</a></footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>

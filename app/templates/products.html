@@ -1,0 +1,69 @@
+{% extends "app.html" %}
+{% block title %}สินค้า · Pakklip{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>สินค้าทำเงิน</h1>
+    <p class="muted">ค้นด้วยคำสำคัญ อัตราค่าคอม และยอดขาย แล้วส่งเข้าสตูดิโอ</p>
+  </div>
+</div>
+<form class="card fields" method="post" action="/app/products/search">
+  <div class="inline">
+    <div><label>คำค้น</label><input name="keyword" value="{{ keyword or '' }}" placeholder="แก้ว, เซรั่ม, หูฟัง" /></div>
+    <div><label>ค่าคอมขั้นต่ำ %</label><input name="min_rate" type="number" step="0.1" value="0" /></div>
+    <div><label>ยอดขายขั้นต่ำ</label><input name="min_sales" type="number" value="0" /></div>
+  </div>
+  <button class="btn slim" type="submit">ค้นหา</button>
+</form>
+<form class="card fields" method="post" action="/app/products/link" style="margin-top:12px;">
+  <label>หรือวางลิงก์สินค้า Shopee</label>
+  <div class="inline">
+    <input name="url" type="url" placeholder="https://shopee.co.th/..." required />
+    <button class="btn-ghost slim" type="submit">อ่านหน้าสาธารณะ</button>
+  </div>
+</form>
+{% if notice %}<p class="banner">{{ notice }}</p>{% endif %}
+{% if results is not none %}
+<h2>ผลการค้นหา {% if source %}<span class="pill">{{ source }}</span>{% endif %}</h2>
+<div class="cards">
+  {% for item in results %}
+  <article class="card product-card">
+    {% if item.image %}<img src="{{ item.image }}" alt="" />{% endif %}
+    <h3>{{ item.title }}</h3>
+    <div class="num">{{ '%.0f'|format(item.price) }} บาท · คอม {{ '%.1f'|format(item.commission_rate) }}%</div>
+    <div>ได้ประมาณ <strong class="num">{{ '%.0f'|format(item.estimated_commission) }}</strong> บาท/ชิ้น</div>
+    <div class="score num">โอกาส {{ item.opportunity_score }}</div>
+    <form method="post" action="/app/products/use">
+      <input type="hidden" name="item_id" value="{{ item.item_id }}" />
+      <input type="hidden" name="shop_id" value="{{ item.shop_id }}" />
+      <input type="hidden" name="title" value="{{ item.title }}" />
+      <input type="hidden" name="price" value="{{ item.price }}" />
+      <input type="hidden" name="commission_rate" value="{{ item.commission_rate }}" />
+      <input type="hidden" name="sales_volume" value="{{ item.sales_volume }}" />
+      <input type="hidden" name="rating" value="{{ item.rating }}" />
+      <input type="hidden" name="image" value="{{ item.image }}" />
+      <input type="hidden" name="source_url" value="{{ item.source_url }}" />
+      <input type="hidden" name="reviews" value="{{ item.reviews | tojson | forceescape }}" />
+      <button class="btn slim" type="submit">ทำคลิปนี้</button>
+    </form>
+  </article>
+  {% else %}
+  <p class="muted">ไม่พบสินค้าตามเงื่อนไข</p>
+  {% endfor %}
+</div>
+{% endif %}
+<h2>สินค้าที่บันทึกไว้</h2>
+<div class="cards">
+  {% for item in saved %}
+  <article class="card product-card">
+    {% if item.image %}<img src="{{ item.image }}" alt="" />{% endif %}
+    <h3>{{ item.title }}</h3>
+    <div class="score num">โอกาส {{ item.opportunity_score }}</div>
+    {% if item.affiliate_short_link %}<div class="muted">{{ item.affiliate_short_link }}</div>{% endif %}
+    <form method="post" action="/app/products/{{ item.id }}/clip"><button class="btn-ghost slim" type="submit">เปิดสตูดิโอ</button></form>
+  </article>
+  {% else %}
+  <p class="muted">ยังไม่ได้บันทึกสินค้า</p>
+  {% endfor %}
+</div>
+{% endblock %}

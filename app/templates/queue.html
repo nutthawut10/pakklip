@@ -1,0 +1,21 @@
+{% extends "app.html" %}
+{% block title %}คิวงาน · Pakklip{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>คิวงาน</h1><p class="muted">เรนเดอร์ทีละคลิปบนเซิร์ฟเวอร์นี้ หน้านี้รีเฟรชเองระหว่างมีงานค้าง</p></div></div>
+<div class="list" id="queue" data-live="{{ 1 if live else 0 }}">
+  {% for job in jobs %}
+  <a class="card" href="/app/projects/{{ job.id }}">
+    <div class="row" style="grid-template-columns: 1fr auto;">
+      <div>
+        <strong>{{ job.product_title }}</strong>
+        <div class="muted">{{ job.current_step or job.status }}</div>
+        <div class="progress"><span style="width: {{ job.progress_percent }}%"></span></div>
+      </div>
+      <span class="pill">{{ job.progress_percent }}%</span>
+    </div>
+  </a>
+  {% else %}
+  <p class="muted">คิวว่าง</p>
+  {% endfor %}
+</div>
+{% endblock %}

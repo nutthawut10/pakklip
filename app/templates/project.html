@@ -1,0 +1,66 @@
+{% extends "app.html" %}
+{% block title %}สตูดิโอ · Pakklip{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>สตูดิโอ</h1>
+    <p class="muted">{{ product.title }}</p>
+  </div>
+  <span class="pill {% if project.status == 'completed' %}green{% endif %}">{{ project.status }}</span>
+</div>
+<div class="studio">
+  <form class="card fields" method="post" action="/app/projects/{{ project.id }}/save" id="editor">
+    <label>เครื่องเรนเดอร์</label>
+    <select name="video_provider" id="engine">
+      {% for engine in engines %}
+      <option value="{{ engine.code }}" {% if engine.code == project.video_provider %}selected{% endif %}>
+        {{ engine.badge }} · {{ engine.name }} · ${{ '%.3f'|format(engine.cost_per_sec_usd * 8) }}/8วิ
+      </option>
+      {% endfor %}
+    </select>
+    <p class="muted">{{ project.current_step }}</p>
+    <label>ขนาดภาพ</label>
+    <div class="seg">
+      {% for ratio in aspects %}
+      <label><input type="radio" name="aspect_ratio" value="{{ ratio }}" {% if project.aspect_ratio == ratio %}checked{% endif %} /><span>{{ ratio }}</span></label>
+      {% endfor %}
+    </div>
+    <label>เสียงพากย์</label>
+    <div class="seg">
+      <label><input type="radio" name="voice" value="female" {% if project.voice == 'female' %}checked{% endif %} /><span>ผู้หญิง</span></label>
+      <label><input type="radio" name="voice" value="male" {% if project.voice == 'male' %}checked{% endif %} /><span>ผู้ชาย</span></label>
+      <label><input type="radio" name="voice" value="teen" {% if project.voice == 'teen' %}checked{% endif %} /><span>เร็วขึ้นนิด</span></label>
+    </div>
+    <label>ตัวช่วยเขียนสคริปต์</label>
+    <select name="llm_provider">
+      <option value="template" {% if project.llm_provider != 'gemini' %}selected{% endif %}>แบบในระบบ</option>
+      <option value="gemini">Gemini ถ้ามีคีย์</option>
+    </select>
+    <div><label>ช่วงหยุดนิ้ว</label><textarea name="hook" id="hook">{{ project.script_json.hook }}</textarea></div>
+    <div><label>ปัญหา</label><textarea name="pain">{{ project.script_json.pain }}</textarea></div>
+    <div><label>หลักฐาน</label><textarea name="proof">{{ project.script_json.proof }}</textarea></div>
+    <div><label>ชวนกดตะกร้า</label><textarea name="cta" id="cta">{{ project.script_json.cta }}</textarea></div>
+    <div class="inline">
+      <button class="btn-ghost" type="submit">บันทึก</button>
+    </div>
+  </form>
+  <aside>
+    <div class="preview-frame">
+      <div class="preview-screen ratio-{{ project.aspect_ratio | replace(':','-') }}" id="screen">
+        {% if project.output_video_url and project.status == 'completed' %}
+        <video src="{{ project.output_video_url }}" controls playsinline poster="{{ product.image }}"></video>
+        {% elif product.image %}
+        <img src="{{ product.image }}" alt="" />
+        {% endif %}
+        <div class="caption-overlay" id="caption">{{ project.script_json.hook }}</div>
+        <div class="safe-hint" title="โซนปุ่มไลก์"></div>
+      </div>
+      <div class="progress" aria-hidden="true"><span id="bar" style="width: {{ project.progress_percent }}%"></span></div>
+      <p class="muted" id="step" data-job="{{ project.id }}" data-status="{{ project.status }}">{{ project.current_step or 'ฉบับร่าง' }} · {{ project.progress_percent }}%</p>
+      {% if project.error_message %}<p class="error">{{ project.error_message }}</p>{% endif %}
+      <button class="btn full" type="submit" form="editor" formaction="/app/projects/{{ project.id }}/render">เรนเดอร์คลิป</button>
+      <p class="muted num">ประเมินต้นทุน ${{ project.estimated_cost_usd }} สำหรับสูตรที่เลือก คลิปที่เซิร์ฟเวอร์นี้ทำเสร็จคือสูตรภาพจริง ใช้ 1 เครดิต</p>
+    </div>
+  </aside>
+</div>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "app.html" %}
+{% block title %}แอดมิน · Pakklip{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>แอดมิน</h1><p class="muted">งานค้างในคิวทั้งระบบ <span class="num">{{ depth }}</span></p></div>
+</div>
+<h2>สมาชิก</h2>
+<table>
+  <thead><tr><th>คน</th><th>แพ็กเกจ</th><th>บทบาท</th><th>เครดิต</th><th></th></tr></thead>
+  <tbody>
+  {% for member in users %}
+  <tr>
+    <td>{{ member.full_name or member.email }}<div class="muted">{{ member.email }}</div></td>
+    <td colspan="4">
+      <form method="post" action="/app/admin/user" class="inline">
+        <input type="hidden" name="user_id" value="{{ member.id }}" />
+        <select name="plan_tier">
+          {% for plan in ['free','pro','agency'] %}<option {% if member.plan_tier == plan %}selected{% endif %}>{{ plan }}</option>{% endfor %}
+        </select>
+        <select name="role">
+          {% for role in ['user','agency','admin'] %}<option {% if member.role == role %}selected{% endif %}>{{ role }}</option>{% endfor %}
+        </select>
+        <input name="credit_balance" type="number" step="0.01" value="{{ member.credit_balance }}" />
+        <select name="is_active">
+          <option value="1" {% if member.is_active %}selected{% endif %}>ใช้งาน</option>
+          <option value="0" {% if not member.is_active %}selected{% endif %}>ระงับ</option>
+        </select>
+        <button class="btn slim" type="submit">บันทึก</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+<h2>ราคาเครื่องเรนเดอร์</h2>
+{% for engine in engines %}
+<form class="card inline" method="post" action="/app/admin/engine" style="margin-bottom:8px;">
+  <input type="hidden" name="code" value="{{ engine.code }}" />
+  <strong style="min-width: 140px;">{{ engine.name }}</strong>
+  <input name="cost_per_sec_usd" type="number" step="0.0001" value="{{ engine.cost_per_sec_usd }}" />
+  <input name="markup_pct" type="number" step="0.1" value="{{ engine.markup_pct }}" />
+  <input name="credits_per_clip" type="number" step="0.1" value="{{ engine.credits_per_clip }}" />
+  <select name="enabled"><option value="1" {% if engine.enabled %}selected{% endif %}>เปิด</option><option value="0" {% if not engine.enabled %}selected{% endif %}>ปิด</option></select>
+  <button class="btn slim" type="submit">อัปเดต</button>
+</form>
+{% endfor %}
+<h2>บันทึกระบบ</h2>
+<table>
+  <thead><tr><th>เวลา</th><th>ใคร</th><th>อะไร</th><th>รายละเอียด</th></tr></thead>
+  <tbody>
+  {% for log in logs %}
+  <tr><td class="num">{{ log.created_at }}</td><td>{{ log.email or '-' }}</td><td>{{ log.action }}</td><td>{{ log.detail }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

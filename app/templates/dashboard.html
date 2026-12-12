@@ -1,0 +1,35 @@
+{% extends "app.html" %}
+{% block title %}ภาพรวม · Pakklip{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>ภาพรวม</h1>
+    <p class="muted">คลิปที่กำลังทำ และตัวเลข 30 วันที่ผ่านมา</p>
+  </div>
+  <a class="btn" href="/app/products">เลือกสินค้าทำคลิป</a>
+</div>
+<section class="metrics">
+  <article class="card metric"><span class="muted">ค่าคอม 30 วัน</span><strong class="num">{{ '%.0f'|format(stats.commission) }}</strong></article>
+  <article class="card metric"><span class="muted">ต้นทุน API</span><strong class="num">{{ '%.0f'|format(stats.cost) }}</strong></article>
+  <article class="card metric"><span class="muted">งานในคิว</span><strong class="num">{{ running }}</strong></article>
+  <article class="card metric"><span class="muted">เครดิตคงเหลือ</span><strong class="num">{{ user.credit_balance }}</strong></article>
+</section>
+{% if stats.sample_rows and stats.sample_rows == stats.row_count %}
+<p class="muted">กราฟชุดแรกเป็นตัวเลขตัวอย่าง เพื่อให้เห็นรูปแบบรายงาน จนกว่าจะบันทึกยอดจริงในหน้าผลลัพธ์</p>
+{% endif %}
+<h2>คลิปล่าสุด</h2>
+<div class="list">
+  {% for job in jobs %}
+  <a class="card row" href="/app/projects/{{ job.id }}">
+    <div class="thumb"></div>
+    <div>
+      <strong>{{ job.product_title }}</strong>
+      <div class="muted">{{ job.current_step or job.status }} · {{ job.aspect_ratio }}</div>
+    </div>
+    <span class="pill">{{ job.status }}</span>
+  </a>
+  {% else %}
+  <p class="muted">ยังไม่มีคลิป เริ่มจากหน้าสินค้า</p>
+  {% endfor %}
+</div>
+{% endblock %}

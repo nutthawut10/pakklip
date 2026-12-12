@@ -1,0 +1,40 @@
+{% extends "app.html" %}
+{% block title %}ผลลัพธ์ · Pakklip{% endblock %}
+{% block head %}<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>ผลลัพธ์</h1><p class="muted">เทียบค่าคอมกับต้นทุนรายวัน</p></div></div>
+{% if sample_only %}<p class="banner">เส้นกราฟชุดนี้เป็นข้อมูลตัวอย่างของบัญชีทดลอง บันทึกยอดจริงได้ในฟอร์มด้านล่าง</p>{% endif %}
+<div class="card chart-box"><canvas id="roi"></canvas></div>
+<h2>คลิปที่ค่าคอมต่อชิ้นสูง</h2>
+<table>
+  <thead><tr><th>คลิป</th><th>ค่าคอมโดยประมาณ</th><th>โอกาส</th></tr></thead>
+  <tbody>
+  {% for row in top %}
+  <tr><td><a href="/app/projects/{{ row.id }}">{{ row.title }}</a></td><td class="num">{{ row.estimated_commission }}</td><td class="num">{{ row.opportunity_score }}</td></tr>
+  {% else %}
+  <tr><td colspan="3" class="muted">ยังไม่มีคลิปที่เรนเดอร์เสร็จ</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+<h2>บันทึกยอดเอง</h2>
+<form class="card fields" method="post" action="/app/analytics">
+  <div class="inline">
+    <div><label>วันที่</label><input type="date" name="record_date" required /></div>
+    <div><label>ช่อง</label>
+      <select name="platform">
+        <option value="tiktok">TikTok</option>
+        <option value="facebook_reels">Reels</option>
+        <option value="youtube_shorts">Shorts</option>
+        <option value="shopee_video">Shopee Video</option>
+      </select>
+    </div>
+    <div><label>วิว</label><input name="views" type="number" value="0" /></div>
+    <div><label>คลิก</label><input name="clicks" type="number" value="0" /></div>
+    <div><label>ออเดอร์</label><input name="orders" type="number" value="0" /></div>
+    <div><label>ค่าคอม</label><input name="commission_thb" type="number" step="0.01" value="0" /></div>
+    <div><label>ต้นทุน</label><input name="api_cost_thb" type="number" step="0.01" value="0" /></div>
+  </div>
+  <button class="btn slim" type="submit">บันทึก</button>
+</form>
+<script id="chart-data" type="application/json">{{ chart | tojson }}</script>
+{% endblock %}
